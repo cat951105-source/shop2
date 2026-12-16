@@ -1,5 +1,6 @@
 import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
 import { filterProducts } from "./search.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
@@ -147,6 +148,7 @@ function update(change) {
     return;
   }
 
+  saveCart(localStorage, state.cart);
   renderCart();
   showMessage("");
 }
@@ -175,6 +177,10 @@ async function showProducts() {
 
     const originalProducts = validProducts;
     cartProducts = validProducts;
+    const { cart, warning } = loadCart(localStorage, validProducts);
+    state.cart = cart;
+    renderCart();
+
     const updateSearchResults = () => {
       const filteredProducts = filterProducts(originalProducts, searchInput.value);
       renderProducts(filteredProducts);
@@ -198,6 +204,9 @@ async function showProducts() {
       renderProducts(originalProducts);
     });
     updateSearchResults();
+    if (warning) {
+      showMessage(warning);
+    }
   } catch (error) {
     console.error("상품 목록을 표시하는 중 오류가 발생했습니다.", error);
     showMessage("상품 데이터를 불러오지 못했습니다.", "error-message");
