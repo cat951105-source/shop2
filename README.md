@@ -1,2 +1,85 @@
-# shop
-나의 쇼핑몰 프로젝트
+# 바람상점
+
+## 소개
+
+바람상점은 상품 목록, 상품 검색, 장바구니를 살펴볼 수 있는 교육용 쇼핑몰입니다. 실제 결제 기능은 없으며 개인정보를 저장하지 않습니다.
+
+## 파일 역할
+
+| 파일 | 역할 |
+|---|---|
+| `.github/copilot-instructions.md` | Copilot에게 프로젝트의 작업 규칙과 설명 방식을 알려 줍니다. |
+| `.github/workflows/ci.yml` | GitHub Actions에서 테스트를 실행하고, `main`에 푸시되면 GitHub Pages에 배포합니다. |
+| `.github/workflows/test.yml` | GitHub Actions에서 테스트 관련 메시지를 출력합니다. |
+| `.gitignore` | Git에서 `node_modules` 폴더를 제외합니다. |
+| `README.md` | 프로젝트의 소개와 실행 방법을 안내합니다. |
+| `app.js` | 상품 목록, 검색, 장바구니 화면을 동작시킵니다. |
+| `cart.js` | 장바구니 수량을 확인하고 상품 금액과 배송비를 계산합니다. |
+| `images/eco-bag.webp` | 에코백 상품 이미지입니다. |
+| `images/mug.webp` | 머그컵 상품 이미지입니다. |
+| `images/notebook.webp` | 노트 상품 이미지입니다. |
+| `index.html` | 쇼핑몰 페이지의 HTML 구조입니다. |
+| `package.json` | `npm start`와 `npm test` 실행 명령을 정의합니다. |
+| `products.json` | 상품 이름과 가격 정보를 담고 있습니다. |
+| `search.js` | 상품 이름 검색을 처리합니다. |
+| `storage.js` | 브라우저에 장바구니를 저장하고 다시 불러옵니다. |
+| `style.css` | 쇼핑몰 화면의 모양을 정합니다. |
+| `tests/cart.test.mjs` | 장바구니와 가격 계산을 검사합니다. |
+| `tests/search.test.mjs` | 상품 검색을 검사합니다. |
+| `tests/storage.test.mjs` | 장바구니 저장과 불러오기를 검사합니다. |
+| `docs/장애보고서_v2.md` | v2 수량 입력 장애의 증상과 조치를 기록합니다. |
+
+## 준비
+
+- Windows
+- VS Code
+- Node.js 22 이상
+- Git
+
+## 실행
+
+VS Code Copilot에게 다음과 같이 요청합니다.
+
+> 이 쇼핑몰을 내 컴퓨터에서 볼 수 있게 띄워 줘
+
+또는 VS Code 터미널에서 다음 명령을 실행하고, 터미널에 표시된 로컬 서버 주소를 엽니다.
+
+```powershell
+npm start
+```
+
+`index.html`을 더블클릭해서 열지 마세요.
+
+## 테스트
+
+PowerShell에서 다음 명령으로 테스트를 실행합니다. 테스트는 모두 20개입니다.
+
+```powershell
+npm test
+```
+
+PowerShell에서 `npm` 실행이 막히면 다음 명령을 사용합니다.
+
+```powershell
+npm.cmd test
+```
+
+## 배포
+
+안내된 배포 주소: [https://github.com/cat951105-source/shop](https://github.com/cat951105-source/shop)
+
+요청한 Azure Static Web Apps 설정은 현재 `.github/workflows` 안에서 확인되지 않습니다. 따라서 다음 값은 확인 필요입니다.
+
+| 설정 | 값 |
+|---|---|
+| 앱 위치 (App location) | 확인 필요 |
+| 출력 위치 (Output location) | 확인 필요 |
+| `skip_app_build` | 확인 필요 |
+
+## 장애 사례
+
+[docs/장애보고서_v2.md](docs/장애보고서_v2.md)
+
+## 한계
+
+실제 결제, 회원 기능, 주문 접수 기능은 없습니다. 브라우저에 표시되는 합계는 보여 주기용입니다. 실제 서비스에서는 서버에서 금액을 다시 계산해야 합니다.
